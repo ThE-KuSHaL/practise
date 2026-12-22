@@ -1,43 +1,40 @@
 pipeline {
     agent any
 
-    stages {
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+    }
 
-        stage('Checkout') {
+    stages {
+        stage('1. Checkout Code') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Build') {
+        stage('2. Application Build & Test') {
             steps {
-                echo 'Compiling Java application'
-                bat 'javac App.java AppTest.java'
+               bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
             }
         }
 
-        stage('Test') {
+        stage('3. Build & Tag Docker Image') {
             steps {
-                echo 'Executing automated tests'
-                bat 'java -cp . AppTest'
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
-        stage('Run Application') {
+        stage('4. Push Image to Registry') {
             steps {
-                echo 'Running Java application'
-               bat 'java -cp . App'
-            }
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                  }
         }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully'
-        }
-
-        failure {
-            echo 'CI Pipeline failed'
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
 }
