@@ -1,5 +1,3 @@
-AppTest.java
-100%
 public class AppTest {
 
     public static void main(String[] args) {
