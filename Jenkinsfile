@@ -16,8 +16,8 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                // Replace test.py with your actual script or test command
-                bat "\"${PYTHON_EXE}\" test.py"
+                // Updated from test.py to app.py
+                bat "\"${PYTHON_EXE}\" app.py"
             }
         }
 
